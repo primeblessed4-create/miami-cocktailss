@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<title>POS MONEY · Punto de venta</title>
+<link rel="apple-touch-icon" href="new_logo.png">
+<style>
+:root{--yellow:#ffe94d;--peach:#ffad78;--orange:#ff8b45;--ink:#222326;--muted:#777;--line:#eee9df;--bg:#fffdf7;--green:#24865b;--red:#cf4d45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--yellow);font-weight:700;color:#222}
+.app{display:flex;min-height:100vh}.side{width:245px;background:#fff;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;padding:5px 7px 16px;border-bottom:1px solid var(--line)}.brand img{width:54px;height:54px;border-radius:14px;object-fit:cover}.brand b{font-size:16px}.brand small{display:block;color:var(--muted);margin-top:3px}
+.nav{display:grid;gap:5px}.nav button{background:transparent;text-align:left;color:#555;font-weight:600}.nav button.active,.nav button:hover{background:#fff4b8;color:#222}.nav button span{display:inline-block;width:27px}
+.sidefoot{margin-top:auto;background:#fff8d6;padding:13px;border-radius:14px;color:#61552c;font-size:12px;line-height:1.5}
+.main{flex:1;min-width:0}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:2}.top small{color:var(--muted)}.content{padding:26px;max-width:1300px;margin:auto}
+h1{font-size:25px;margin:0 0 5px}h2{font-size:17px;margin:0 0 15px}.sub{color:var(--muted);margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 3px 12px #39280008}.metric label{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;margin:9px 0 4px}.metric small{color:var(--muted)}.metric .ico{float:right;background:#fff3b0;border-radius:11px;padding:9px;font-size:19px}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:15px}.barrow{display:grid;grid-template-columns:80px 1fr 85px;gap:10px;align-items:center;margin:13px 0;font-size:12px}.bar{height:10px;background:#f4f0e5;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--orange);border-radius:20px}.activity{display:flex;justify-content:space-between;border-bottom:1px solid #f2eee7;padding:11px 0}.activity:last-child{border:0}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.actions{display:flex;gap:8px;flex-wrap:wrap}.soft{background:#fff3b0}.dark{background:var(--ink);color:#fff}.peach{background:var(--peach)}.outline{background:white;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden}th,td{text-align:left;padding:12px;border-bottom:1px solid #f1eee8}th{color:var(--muted);font-size:12px;background:#fffaf0}tr:last-child td{border:0}.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#fff3b0;font-size:11px;font-weight:700}.green{color:var(--green)}.red{color:var(--red)}
+.formrow{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.formrow input,.formrow select{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;min-width:130px;flex:1}
+.hidden{display:none}.login-screen{position:fixed;inset:0;z-index:20;background:linear-gradient(135deg,#fff8d6,#fffdf7);display:grid;place-items:center;padding:20px}.login-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 18px 60px #39280018}.login-card h1{margin-bottom:8px}.login-card input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;margin:7px 0 13px}.login-card button{width:100%;margin-top:8px}.user-tools{display:flex;align-items:center;gap:8px}.user-tools button{padding:8px 11px}.role-note{font-size:12px;color:var(--muted)}.notice{background:#fff7d4;border:1px solid #f5e6a0;border-radius:13px;padding:12px;margin:14px 0;color:#635421;font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{background:#fff5c6;border:1px solid #f5e8a9;text-align:left;padding:15px}
+.product-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-form input,.product-form select{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;min-width:0}
+.product-form .wide{grid-column:1/-1}
+.photo-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fffaf0;border:1px dashed #e8d79b;border-radius:12px;padding:12px}
+.photo-label input{max-width:100%}
+.sale-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:15px;align-items:start}
+.product-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.product-toolbar input,.product-toolbar select{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;flex:1;background:white}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}
+.product-tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0}
+.product-tile img{width:100%;height:112px;object-fit:cover;border-radius:9px;background:#f5f1e8}
+.product-tile .placeholder{height:112px;display:grid;place-items:center;background:#fff7d4;border-radius:9px;font-size:34px}
+.product-tile b{font-size:13px;overflow-wrap:anywhere}
+.product-tile small{color:var(--muted)}
+.cart-card{position:sticky;top:88px}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid #f1eee8}
+.qty-controls{display:flex;align-items:center;gap:7px}
+.qty-controls button{padding:5px 9px;border-radius:8px}
+.cart-total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:14px 0}
+@media(max-width:760px){.sale-layout{grid-template-columns:1fr}.cart-card{position:static}}
+.mobilemenu{display:none}
+@media(max-width:850px){.side{width:205px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.content{padding:18px}.top{padding:0 18px}}
+@media(max-width:620px){.app{display:block}.side{width:auto;padding:10px;border:0;border-bottom:1px solid var(--line)}.brand{padding:2px 5px 8px;border:0}.brand img{width:42px;height:42px}.nav{display:flex;overflow:auto;gap:3px}.nav button{white-space:nowrap;padding:9px}.nav button span{width:auto;margin-right:5px}.sidefoot{display:none}.top{height:55px}.content{padding:16px 12px}.grid{gap:8px}.metric{padding:12px}.metric strong{font-size:20px}.quick{grid-template-columns:1fr 1fr}table{font-size:12px}th,td{padding:9px}.sectionhead{align-items:flex-start;flex-direction:column}}
+
+/* Modo Oscuro */
+body.dark-mode {
+  --bg: #121212;
+  --ink: #e0e0e0;
+  --line: #333333;
+  --muted: #999999;
+  background: var(--bg);
+  color: var(--ink);
+}
+body.dark-mode .side,
+body.dark-mode .top,
+body.dark-mode .card,
+body.dark-mode table,
+body.dark-mode .login-card,
+body.dark-mode .product-tile,
+body.dark-mode input,
+body.dark-mode select {
+  background: #1e1e1e !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+body.dark-mode th { background: #2c2c2c !important; }
+body.dark-mode .soft { background: #333 !important; color: #fff !important; }
+body.dark-mode .outline { background: transparent !important; color: var(--ink) !important; }
+body.dark-mode .notice, 
+body.dark-mode .sidefoot { background: #2a2a1a !important; border-color: #444 !important; color: #ccc !important; }
+body.dark-mode .nav button.active, 
+body.dark-mode .nav button:hover { background: #333 !important; color: #fff !important; }
+body.dark-mode .nav button { color: #aaa; }
+body.dark-mode .bar { background: #333 !important; }
+body.dark-mode .activity, 
+body.dark-mode .cart-line, 
+body.dark-mode th, 
+body.dark-mode td { border-color: var(--line) !important; }
+body.dark-mode .metric .ico { background: #333 !important; }
+body.dark-mode .pill { background: #333 !important; color: #ddd !important; }
+
+</style></head>
+<body>
+<div id="loginScreen" class="login-screen">
+ <div class="login-card">
+  <div class="brand" style="padding:0 0 16px"><img src="new_logo.png" alt="POS MONEY"><div><b>POS MONEY</b><small>Acceso al sistema</small></div></div>
+  <h1>Bienvenido</h1><p class="sub">Ingresa con tu correo y contraseña de Firebase.</p>
+  <form onsubmit="return login(event)"><label for="loginUser">Correo electrónico</label><input id="loginUser" type="email" autocomplete="username" placeholder="tu-correo@gmail.com" required><label for="loginPass">Contraseña</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Tu contraseña" required><button type="submit">Ingresar</button></form>
+  <p id="loginError" class="red" role="alert" style="margin-top:10px;font-weight:bold;"></p>
+  <p class="role-note">Acceso exclusivo para administración y personal autorizado.</p>
+ </div>
+</div>
+<div class="app" id="appRoot" style="display:none">
+<aside class="side">
+ <div class="brand"><img src="new_logo.png" alt="Logotipo POS MONEY"><div><b>POS MONEY</b><small>Panel de administración</small></div></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="inicio" data-admin-only><span>▦</span>Dashboard</button>
+  <button data-page="ventas"><span>🛒</span>Ventas</button>
+  <button data-page="productos" data-admin-only><span>🥤</span>Productos</button>
+  <button data-page="inventario" data-admin-only><span>📦</span>Inventario</button>
+  <button data-page="caja" data-admin-only><span>💵</span>Caja</button>
+  <button data-page="cuentas" data-admin-only><span>📒</span>Estado de cuentas</button>
+  <button data-page="gastos" data-admin-only><span>🧾</span>Gastos</button>
+  <button data-page="reportes" data-admin-only><span>📊</span>Reportes</button>
+ </nav>
+ <div class="sidefoot"><b>¡A vender con toda!</b><br>Controla tu negocio, tus cuentas y cada movimiento desde un solo lugar.</div>
+</aside>
+<main class="main">
+ <header class="top">
+  <div><b id="pageTitle">Dashboard</b><br><small id="today"></small></div>
+  <div class="user-tools">
+    <span id="cloudSyncStatus" class="role-note" aria-live="polite">☁ Conectando…</span><span id="activeUser" class="pill">●</span>
+    <button id="btnDarkMode" class="soft" onclick="toggleDarkMode()">🌙 Oscuro</button>
+    <button class="outline" onclick="logout()">Salir</button>
+  </div>
+</header>
+ <div class="content">
+  <section id="inicio" class="page">
+   <h1>¡Hola! 👋</h1><div class="sub">Este es el resumen de tu negocio.</div>
+   <div class="card" style="margin:15px 0">
+    <div class="sectionhead" style="align-items:flex-end;flex-wrap:wrap">
+     <div><h2 style="margin-bottom:4px">Consultar ventas por período</h2><small class="role-note">Selecciona una fecha inicial y una fecha final para consultar las ventas.</small></div>
+     <div class="formrow" style="margin:0;flex:1;min-width:260px">
+      <label style="flex:1;min-width:130px">Fecha inicial<input id="dashboardStartDate" type="date" aria-label="Fecha inicial" onchange="render()" style="display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px"></label>
+      <label style="flex:1;min-width:130px">Fecha final<input id="dashboardEndDate" type="date" aria-label="Fecha final" onchange="render()" style="display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px"></label>
+      <label style="flex:1;min-width:150px">Método de pago<select id="dashboardPaymentMethod" aria-label="Filtrar por método de pago" onchange="render()" style="display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px"><option value="all">Todos los métodos</option><option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option></select></label>
+     </div>
+    </div>
+   </div>
+   <div class="grid">
+    <div class="card metric"><span class="ico">💰</span><label>Ventas del día</label><strong id="mSales">$0</strong><small>Ventas registradas</small></div>
+    <div class="card metric"><span class="ico">📈</span><label>Utilidad estimada</label><strong id="mProfit">$0</strong><small>Ventas menos costos registrados</small></div>
+    <div class="card metric"><span class="ico">💳</span><label>Por cobrar</label><strong id="mReceivable">$0</strong><small>Saldo de clientes</small></div>
+    <div class="card metric"><span class="ico">📤</span><label>Por pagar</label><strong id="mPayable">$0</strong><small>Saldo a proveedores</small></div>
+   </div>
+   <div class="two">
+    <div class="card"><h2>Actividad del día seleccionado</h2><div class="barrow"><span>Ventas</span><div class="bar"><i id="salesBar" style="width:0%"></i></div><b id="salesBarText">$0</b></div><div class="barrow"><span>Gastos</span><div class="bar"><i id="expenseBar" style="width:0%;background:#f2c94c"></i></div><b id="expenseBarText">$0</b></div><div class="notice">Los indicadores se actualizan en tiempo real con Firebase Firestore.</div></div>
+    <div class="card"><h2>Últimos movimientos</h2><div id="recent"></div></div>
+   </div>
+   <div class="grid" style="margin-top:15px">
+    <div class="card metric"><label>Dinero recibido en efectivo</label><strong id="dashboardCashTotal">$0</strong><small>En el período seleccionado</small></div>
+    <div class="card metric"><label>Dinero recibido por transferencia</label><strong id="dashboardTransferTotal">$0</strong><small>En el período seleccionado</small></div>
+   </div>
+   <div class="card" style="margin-top:15px"><h2>Histórico acumulado de ventas</h2><div class="grid"><div class="card metric"><label>Total histórico · Efectivo</label><strong id="dashboardHistoricalCash">$0</strong><small>Acumulado general, independiente de las fechas</small></div><div class="card metric"><label>Total histórico · Transferencias</label><strong id="dashboardHistoricalTransfer">$0</strong><small>Acumulado general, independiente de las fechas</small></div></div></div>
+   <div class="card" style="margin-top:15px"><h2>Ventas del período seleccionado</h2><div id="dailySalesTable"></div></div>
+   <div class="card" style="margin-top:15px"><h2>Accesos rápidos</h2><div class="quick"><button onclick="showPage('ventas')">＋ Registrar venta</button><button onclick="showPage('cuentas')">＋ Registrar cuenta</button><button onclick="showPage('gastos')">＋ Registrar gasto</button></div></div>
+  </section>
+  <section id="ventas" class="page hidden">
+   <div class="sectionhead"><div><h1>Punto de venta</h1><div class="sub">Registra ventas y pagos recibidos.</div></div><span class="pill">COP · Pesos colombianos</span></div>
+   <div class="sale-layout">
+    <div class="card">
+     <h2>Selecciona los productos</h2>
+     <div class="product-toolbar"><input id="saleSearch" placeholder="Buscar producto por nombre..." oninput="renderSaleCatalog()"><select id="saleCategory" onchange="renderSaleCatalog()"><option value="">Todas las categorías</option></select></div>
+     <div id="saleProductGrid" class="product-grid"></div>
+    </div>
+    <div class="card cart-card">
+     <h2>Venta actual</h2><div id="saleCart"><p style="color:#888">Selecciona una imagen para agregar productos.</p></div>
+     <div class="cart-total"><span>Total</span><strong id="saleTotal">$0</strong></div>
+     <div class="formrow"><select id="saleMethod"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Crédito / fiado</option><option>Pago mixto</option></select></div>
+     <div class="formrow"><input id="saleCustomer" placeholder="Cliente (opcional)"></div>
+     <button class="dark" style="width:100%" onclick="addSale()">Confirmar y cobrar venta</button>
+     <button class="soft" style="width:100%;margin-top:8px" onclick="openTicket()">Guardar como ticket abierto</button>
+     <div class="formrow"><select id="ticketSelect"><option value="">Seleccionar ticket abierto para agregar consumo</option></select></div>
+     <button id="btnAppendTicket" class="outline" style="width:100%" onclick="appendToTicket()">Agregar consumo al ticket seleccionado</button>
+     <div class="notice">Puedes cobrar una venta de inmediato o dejarla abierta como ticket. El inventario se descuenta al registrar cada consumo.</div>
+    </div>
+   </div>
+   <div class="card" style="margin-top:15px"><h2>Tickets abiertos</h2><div id="ticketsTable"></div></div>
+   <div class="card" style="margin-top:15px" id="salesHistoryCard"><h2>Ventas registradas</h2><div id="salesTable"></div></div>
+  <div class="card" style="margin-top:15px" data-admin-only>
+   <h2>Acumulados históricos y limpieza</h2>
+   <div class="notice">Los acumulados históricos se guardan por separado en Firebase. Limpiar ventas y tickets NO los borra. Los productos y el inventario no se modifican.</div>
+   <div class="grid" style="margin-bottom:14px">
+    <div class="card metric"><label>Acumulado histórico · Efectivo</label><strong id="salesTotalCash">$0</strong></div>
+    <div class="card metric"><label>Acumulado histórico · Transferencias</label><strong id="salesTotalTransfer">$0</strong></div>
+   </div>
+   <div class="actions">
+    <button class="soft" onclick="clearSalesAndTickets()">Limpiar todas las ventas y tickets</button>
+    <button class="outline" onclick="clearHistoricalTotal('cash')">Borrar acumulado de efectivo</button>
+    <button class="outline" onclick="clearHistoricalTotal('transfer')">Borrar acumulado de transferencias</button>
+   </div>
+  </div>
+  </section>
+  <section id="productos" class="page hidden">
+   <div class="sectionhead"><div><h1>Productos</h1><div class="sub">Catálogo de bebidas y artículos de venta.</div></div></div>
+   <div class="card"><h2>Agregar producto</h2>
+    <div class="product-form">
+     <input id="prodName" placeholder="Nombre del producto">
+     <select id="prodCategory"><option value="Cócteles">Cócteles</option><option value="Bebidas">Bebidas</option><option value="Cervezas">Cervezas</option><option value="Licores">Licores</option><option value="Comidas">Comidas</option><option value="Otros">Otros</option></select>
+     <input id="prodPrice" type="number" min="1" placeholder="Precio de venta">
+     <input id="prodCost" type="number" min="0" placeholder="Costo de compra (opcional)">
+     <input id="prodStock" type="number" min="0" placeholder="Existencias iniciales">
+     <label class="wide"><input id="prodForSale" type="checkbox" checked> Visible en punto de venta (desmarcar para ocultar insumos como vasos o pitillos)</label>
+     <label class="wide"><input id="prodComposite" type="checkbox" onchange="toggleRecipeUI()"> Producto compuesto (receta / ingredientes)</label>
+     <div id="recipeEditor" class="wide hidden">
+      <div class="formrow"><select id="recipeIngredient"></select><input id="recipeQty" type="number" min="0.001" step="0.001" placeholder="Cantidad por unidad"><button type="button" onclick="addRecipeIngredient()">Añadir componente</button></div>
+      <div id="recipeList" class="notice">Agrega los componentes que consume cada unidad del producto.</div>
+     </div>
+     <label class="photo-label wide">📷 Imagen del producto <input id="prodImage" type="file" accept="image/*"></label>
+     <div class="formrow wide" style="gap:10px"><button id="btnSaveProduct" style="flex:1" onclick="addProduct()">Guardar producto</button><button id="btnCancelEdit" type="button" class="outline hidden" style="flex:1" onclick="cancelEditProduct()">Cancelar edición</button></div>
+    </div>
+   </div>
+   <div class="card" style="margin-top:15px"><h2>Catálogo</h2><div id="productsTable"></div></div>
+  </section>
+  <section id="inventario" class="page hidden">
+   <h1>Inventario</h1><div class="sub">Consulta y ajusta existencias.</div>
+   <div class="card"><h2>Ajuste de inventario</h2><div class="formrow"><select id="stockProduct"></select><input id="stockDelta" type="number" placeholder="Cantidad (+ entrada / - salida)"><button onclick="adjustStock()">Aplicar ajuste</button></div></div>
+   <div class="card" style="margin-top:15px"><h2>Existencias actuales</h2><div id="stockTable"></div></div>
+  </section>
+  <section id="caja" class="page hidden">
+   <h1>Caja</h1><div class="sub">Control de apertura, entradas, salidas y cierre.</div>
+   <div class="grid"><div class="card metric"><label>Saldo de caja estimado</label><strong id="cashBalance">$0</strong></div><div class="card metric"><label>Estado</label><strong id="cashStatus">Cerrada</strong></div></div>
+   <div class="card" style="margin-top:15px"><h2>Movimiento de caja</h2><div class="formrow"><select id="cashType"><option value="in">Entrada</option><option value="out">Salida</option></select><input id="cashDesc" placeholder="Concepto"><input id="cashAmount" type="number" placeholder="Valor"><button onclick="addCash()">Guardar movimiento</button></div><div class="actions"><button class="soft" onclick="toggleCash()">Abrir / cerrar caja</button></div></div>
+   <div class="card" style="margin-top:15px"><div class="sectionhead"><h2>Movimientos</h2><button class="soft" onclick="clearCashMovements()">Vaciar movimientos de caja</button></div><div class="notice">Esta limpieza elimina únicamente el registro de movimientos de caja. No borra ventas, gastos, abonos, productos ni acumulados históricos.</div><div id="cashTable"></div></div>
+  </section>
+  <section id="cuentas" class="page hidden">
+   <h1>Estado de cuentas</h1><div class="sub">Control avanzado de cuentas por cobrar y por pagar.</div>
+   <div class="grid"><div class="card metric"><label>Por cobrar</label><strong id="accReceivable">$0</strong></div><div class="card metric"><label>Por pagar</label><strong id="accPayable">$0</strong></div><div class="card metric"><label>Abonos recibidos</label><strong id="accPaidIn">$0</strong></div><div class="card metric"><label>Abonos realizados</label><strong id="accPaidOut">$0</strong></div></div>
+   <div class="notice"><b>Protección PIN:</b> PIN inicial <b>2468</b>. Se solicitará para crear cuentas, registrar abonos, editar o borrar cuentas. Puedes cambiarlo en “Cambiar PIN”. Guárdalo en un lugar seguro.</div><div class="card" style="margin-top:15px"><h2>Crear cuenta</h2><div class="formrow"><select id="accType"><option value="receivable">Por cobrar · Cliente</option><option value="payable">Por pagar · Proveedor</option></select><input id="accName" placeholder="Nombre de cliente o proveedor"><input id="accDesc" placeholder="Concepto / detalle"><input id="accAmount" type="number" placeholder="Valor total"><input id="accDue" type="date"><button onclick="addAccount()">Crear cuenta</button></div></div>
+   <div class="card" style="margin-top:15px"><h2>Registrar abono o pago</h2><div class="formrow"><select id="payAccount"></select><input id="payAmount" type="number" placeholder="Valor del abono"><input id="payNote" placeholder="Nota (opcional)"><button onclick="addPayment()">Registrar</button></div></div>
+   <div class="card" style="margin-top:15px"><div class="sectionhead"><h2>Cuentas y saldos</h2><button class="outline" onclick="changePin()">Cambiar PIN</button></div><div id="accountsTable"></div></div>
+   <div class="card" style="margin-top:15px"><h2>Historial de abonos</h2><div id="paymentsTable"></div></div>
+  </section>
+  <section id="gastos" class="page hidden">
+   <h1>Gastos</h1><div class="sub">Registra compras, servicios y otros egresos.</div>
+   <div class="card"><h2>Nuevo gasto</h2><div class="formrow"><input id="expenseDesc" placeholder="Concepto del gasto"><select id="expenseCat"><option>Insumos</option><option>Arriendo</option><option>Servicios</option><option>Personal</option><option>Transporte</option><option>Otros</option></select><input id="expenseAmount" type="number" placeholder="Valor"><select id="expenseMethod"><option>Efectivo</option><option>Transferencia</option><option>Otro</option></select><button onclick="addExpense()">Guardar gasto</button></div></div>
+   <div class="card" style="margin-top:15px"><h2>Gastos registrados</h2><div id="expensesTable"></div></div>
+  </section>
+  <section id="reportes" class="page hidden">
+   <h1>Reportes</h1><div class="sub">Resumen de los registros sincronizados en Firebase.</div>
+   <div class="grid"><div class="card metric"><label>Ventas acumuladas</label><strong id="rSales">$0</strong></div><div class="card metric"><label>Gastos acumulados</label><strong id="rExpenses">$0</strong></div><div class="card metric"><label>Ventas a crédito</label><strong id="rCredit">$0</strong></div><div class="card metric"><label>Flujo neto registrado</label><strong id="rNet">$0</strong></div></div>
+   <div class="notice">La utilidad definitiva requiere registrar costos de recetas e insumos. En esta primera versión se muestra una estimación, no un estado contable certificado.</div>
+   <div class="actions"><button onclick="exportCSV()">Exportar movimientos CSV</button><button class="outline" onclick="resetDemo()">Reinicio TOTAL (incluye productos)</button></div>
+  </section>
+ </div>
+</main></div>
+
+<!-- Firebase SDK Compat (v9.23.0) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- Conexión y lógica POS MONEY -->
+<script>
+  const miamiFirebaseConfig = {
+    apiKey: "AIzaSyBmoUTKDxADmiNTO4-8UB069N6tXLT_VsQ",
+    authDomain: "miami-cocktailss.firebaseapp.com",
+    projectId: "miami-cocktailss",
+    storageBucket: "miami-cocktailss.firebasestorage.app",
+    messagingSenderId: "475699072705",
+    appId: "1:475699072705:web:f585688c0aa98990fa0e40"
+  };
+
+  const miamiFirebaseApp = firebase.initializeApp(miamiFirebaseConfig);
+  const miamiFirebaseAuth = firebase.auth();
+  const miamiFirestore = firebase.firestore();
+
+  const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n||0), today=()=>new Date().toLocaleDateString('es-CO');
+  
+  let currentUser=null;
+
+  async function login(e){
+    if(e) e.preventDefault();
+    const email=$('loginUser').value.trim();
+    const password=$('loginPass').value;
+    
+    $('loginError').textContent = 'Verificando con Firebase...';
+    
+    try {
+      const userCredential = await miamiFirebaseAuth.signInWithEmailAndPassword(email, password);
+      const user = userCredential.user;
+      
+      const role = (email.toLowerCase().includes('admin') || email.toLowerCase().includes('miamicocktailss')) ? 'admin' : 'employee';
+      const label = role === 'admin' ? 'Administrador' : 'Empleado';
+      
+      currentUser = { username: email, role: role, label: label, uid: user.uid };
+      sessionStorage.setItem('miamiSession', JSON.stringify(currentUser));
+      
+      $('loginError').textContent = '';
+      $('loginPass').value = '';
+      applyAccess();
+    } catch (error) {
+      console.error("Error de autenticación:", error);
+      let msg = 'Error al iniciar sesión.';
+      if (error.code === 'auth/invalid-email') msg = 'El formato del correo electrónico no es válido.';
+      else if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') msg = 'Correo o contraseña incorrectos en Firebase.';
+      else if (error.code === 'auth/unauthorized-domain') msg = 'Dominio de GitHub no autorizado en Firebase Console.';
+      else msg = error.message || 'Error de conexión con Firebase.';
+      
+      $('loginError').textContent = msg;
+    }
+    return false;
+  }
+
+  function applyAccess(){
+    if(!currentUser){$('loginScreen').style.display='grid';$('appRoot').style.display='none';return} 
+    $('loginScreen').style.display='none';$('appRoot').style.display='flex';$('activeUser').textContent=currentUser.label;
+    document.querySelectorAll('[data-admin-only]').forEach(el=>el.style.display=currentUser.role==='admin'?'':'none');
+    showPage(currentUser.role==='admin'?'inicio':'ventas');
+  }
+
+  function logout(){
+    miamiFirebaseAuth.signOut().catch(err=>console.error(err));
+    currentUser=null;
+    sessionStorage.removeItem('miamiSession');
+    saleCart=[];
+    applyAccess();
+  }
+  
+  function isAdmin(){return currentUser?.role==='admin'}
+  function requireAdmin(action){if(!isAdmin()){alert('Tu usuario de empleado no tiene permiso para '+action+'.');return false}return true}
+
+  try{const saved=sessionStorage.getItem('miamiSession');if(saved)currentUser=JSON.parse(saved)}catch(e){currentUser=null}
+
+  let db={sales:[],products:[],accounts:[],payments:[],expenses:[],cash:[],tickets:[],cashOpen:false,salesTotals:{cash:0,transfer:0}};
+
+  const miamiDataRef = miamiFirestore.collection('negocio').doc('miami_data');
+  let cloudWriteQueue = Promise.resolve();
+  let pendingCloudWrites = 0;
+
+  function setCloudStatus(message, color){
+    const status = $('cloudSyncStatus');
+    if(!status) return;
+    status.textContent = message;
+    status.style.color = color || 'inherit';
+  }
+
+  function totalsFromSales(sales){
+    const totals={cash:0,transfer:0};
+    (Array.isArray(sales)?sales:[]).forEach(sale=>{
+      const amount=Number(sale.total)||0;
+      if(sale.method==='Efectivo')totals.cash+=amount;
+      else if(sale.method==='Transferencia')totals.transfer+=amount;
+    });
+    return totals;
+  }
+
+  function ensureSalesTotals(){
+    if(!db.salesTotals||typeof db.salesTotals!=='object'){
+      db.salesTotals=totalsFromSales(db.sales);
+    }else{
+      db.salesTotals.cash=Math.max(0,Number(db.salesTotals.cash)||0);
+      db.salesTotals.transfer=Math.max(0,Number(db.salesTotals.transfer)||0);
+    }
+  }
+
+  function changeHistoricalTotal(method,amount){
+    ensureSalesTotals();
+    const value=Number(amount)||0;
+    if(method==='Efectivo')db.salesTotals.cash=Math.max(0,db.salesTotals.cash+value);
+    else if(method==='Transferencia')db.salesTotals.transfer=Math.max(0,db.salesTotals.transfer+value);
+  }
+
+  function initFirestoreSync(){
+    setCloudStatus('☁ Conectando…', '#a87900');
+    miamiDataRef.onSnapshot({ includeMetadataChanges: true }, doc => {
+      // Ignorar instantáneas de la caché local: pueden contener una versión
+      // anterior y no deben reemplazar el estado actual de la aplicación.
+      if(doc.metadata && doc.metadata.fromCache) {
+        setCloudStatus('☁ Consultando datos del servidor…', '#a87900');
+        return;
+      }
+
+      // No permitir que una instantánea reemplace cambios locales pendientes.
+      if(pendingCloudWrites > 0 || (doc.metadata && doc.metadata.hasPendingWrites)) return;
+
+      if(doc.exists){
+        const data = doc.data() || {};
+        db = {
+          sales: Array.isArray(data.sales) ? data.sales : [],
+          products: Array.isArray(data.products) ? data.products : [],
+          accounts: Array.isArray(data.accounts) ? data.accounts : [],
+          payments: Array.isArray(data.payments) ? data.payments : [],
+          expenses: Array.isArray(data.expenses) ? data.expenses : [],
+          cash: Array.isArray(data.cash) ? data.cash : [],
+          tickets: Array.isArray(data.tickets) ? data.tickets : [],
+          cashOpen: !!data.cashOpen,
+          salesTotals: data.salesTotals && typeof data.salesTotals === 'object'
+            ? {cash:Math.max(0,Number(data.salesTotals.cash)||0),transfer:Math.max(0,Number(data.salesTotals.transfer)||0)}
+            : totalsFromSales(Array.isArray(data.sales)?data.sales:[])
+        };
+        db.expenses.forEach(x => { if(!x.id) x.id = Date.now() + Math.random(); });
+        db.cash.forEach(x => { if(!x.id) x.id = Date.now() + Math.random(); });
+        setCloudStatus('☁ Sincronizado', '#24865b');
+        render();
+      } else {
+        // Solo crear el documento si realmente no existe.
+        saveToCloud();
+      }
+    }, err => {
+      console.error("Error al sincronizar con Firestore:", err);
+      setCloudStatus('⚠ Error de conexión', '#cf4d45');
+    });
+  }
+
+  function save(){
+    render();
+    saveToCloud();
+  }
+
+  function saveToCloud(){
+    // Cada escritura conserva una copia inmutable del estado en ese momento.
+    const snapshot = JSON.parse(JSON.stringify(db));
+    pendingCloudWrites++;
+    setCloudStatus('☁ Guardando…', '#a87900');
+
+    cloudWriteQueue = cloudWriteQueue
+      .then(() => miamiDataRef.set(snapshot))
+      .then(() => {
+        pendingCloudWrites = Math.max(0, pendingCloudWrites - 1);
+        if(pendingCloudWrites === 0) setCloudStatus('☁ Guardado en la nube', '#24865b');
+      })
+      .catch(err => {
+        pendingCloudWrites = Math.max(0, pendingCloudWrites - 1);
+        console.error("Error al guardar en Firestore:", err);
+        setCloudStatus('⚠ No se pudo guardar', '#cf4d45');
+        // Mantener viva la cola para que los siguientes intentos puedan ejecutarse.
+      });
+    return cloudWriteQueue;
+  }
+
+  function showPage(p){
+    if(!currentUser)return;
+    if(currentUser.role!=='admin'&&p!=='ventas'){alert('Tu usuario solo tiene acceso al punto de venta.');p='ventas'}
+    document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+    $(p).classList.remove('hidden');
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+    $('pageTitle').textContent=({inicio:'Dashboard',ventas:'Punto de venta',productos:'Productos',inventario:'Inventario',caja:'Caja',cuentas:'Estado de cuentas',gastos:'Gastos',reportes:'Reportes'})[p];
+    render();
+  }
+
+  $('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+  let saleCart=[];
+  let recipeDraft=[];
+
+  function recipeNeeds(p,qty=1){
+    return (p.recipe||[]).map(r=>({productId:r.productId,qty:Number(r.qty)*qty}));
+  }
+  function canConsume(items){
+    const needs={};
+    items.forEach(item=>{
+      const p=db.products.find(x=>x.id===item.productId);if(!p)return;
+      if(p.recipe?.length)recipeNeeds(p,item.qty).forEach(r=>needs[r.productId]=(needs[r.productId]||0)+r.qty);
+      else needs[p.id]=(needs[p.id]||0)+item.qty;
+    });
+    return Object.entries(needs).every(([id,q])=>{const p=db.products.find(x=>x.id===Number(id));return p&&p.stock>=q});
+  }
+  function consumeItems(items,sign=-1){
+    items.forEach(item=>{
+      const p=db.products.find(x=>x.id===item.productId);if(!p)return;
+      if(p.recipe?.length)recipeNeeds(p,item.qty).forEach(r=>{const ingredient=db.products.find(x=>x.id===r.productId);if(ingredient)ingredient.stock+=sign*r.qty});
+      else p.stock+=sign*item.qty;
+    });
+  }
+  function addToCart(id){
+    const p=db.products.find(x=>x.id===id);if(!p)return;
+    const line=saleCart.find(x=>x.productId===id),already=line?line.qty:0;
+    const candidate=saleCart.map(x=>({...x}));if(line)candidate.find(x=>x.productId===id).qty++;else candidate.push({productId:p.id,name:p.name,price:p.price,qty:1});
+    if(!canConsume(candidate))return alert('No hay inventario suficiente para los componentes de este producto.');
+    if(line)line.qty++;else saleCart.push({productId:p.id,name:p.name,price:p.price,qty:1});
+    renderSaleCart();
+  }
+  function changeCartQty(id,delta){
+    const line=saleCart.find(x=>x.productId===id);if(!line)return;
+    const candidate=saleCart.map(x=>({...x})),cl=candidate.find(x=>x.productId===id);cl.qty+=delta;
+    if(cl.qty<=0){saleCart=saleCart.filter(x=>x.productId!==id)}else{
+      if(!canConsume(candidate)){alert('La cantidad supera el inventario disponible de sus componentes.');return}
+      line.qty=cl.qty;
+    }
+    renderSaleCart();
+  }
+  function renderSaleCatalog(){
+    const q=($('saleSearch')?.value||'').trim().toLowerCase(),cat=$('saleCategory')?.value||'';
+    $('saleProductGrid').innerHTML=db.products.filter(p=>p.forSale!==false&&(!q||p.name.toLowerCase().includes(q))&&(!cat||p.category===cat)&&(!p.recipe?.length?p.stock>0:true)).map(p=>`<button class="product-tile" onclick="addToCart(${p.id})">${p.image?`<img src="${p.image}" alt="">`:'<div class="placeholder">🥤</div>'}<b>${p.name}</b><small>${money(p.price)} · ${p.recipe?.length?'Preparación':p.stock+' disponibles'}</small></button>`).join('')||'<p style="color:#888">No hay productos disponibles en esta categoría.</p>';
+  }
+  function renderSaleCart(){
+    $('saleCart').innerHTML=saleCart.length?saleCart.map(x=>`<div class="cart-line"><div><b>${x.name}</b><br><small>${money(x.price)} c/u</small></div><div class="qty-controls"><button class="soft" onclick="changeCartQty(${x.productId},-1)">−</button><b>${x.qty}</b><button class="soft" onclick="changeCartQty(${x.productId},1)">+</button></div></div>`).join(''):'<p style="color:#888">Selecciona una imagen para agregar productos.</p>';
+    $('saleTotal').textContent=money(saleCart.reduce((s,x)=>s+x.price*x.qty,0));
+  }
+  function cartSnapshot(){return saleCart.map(x=>({...x}));}
+  function updateAppendTicketButton(){
+    const sel=$('ticketSelect'),btn=$('btnAppendTicket');
+    if(!sel||!btn)return;
+    const selected=!!sel.value;
+    btn.style.background=selected?'#EB6320':'';
+    btn.style.color=selected?'#fff':'';
+    btn.style.borderColor=selected?'#EB6320':'';
+    btn.classList.toggle('ticket-selected',selected);
+  }
+  function refreshTicketSelect(){
+    const sel=$('ticketSelect');if(!sel)return;const old=sel.value;
+    sel.innerHTML='<option value="">Seleccionar ticket abierto para agregar consumo</option>'+db.tickets.filter(t=>t.status==='open').map(t=>`<option value="${t.id}">${t.customer||'Cliente'} · ${money(ticketTotal(t))}</option>`).join('');
+    if(db.tickets.some(t=>String(t.id)===old&&t.status==='open'))sel.value=old;
+    updateAppendTicketButton();
+  }
+  $('ticketSelect').addEventListener('change',updateAppendTicketButton);
+  function ticketTotal(t){return (t.items||[]).reduce((a,x)=>a+x.price*x.qty,0)}
+  function openTicket(){
+    if(!saleCart.length)return alert('Agrega productos antes de abrir un ticket.');
+    if(!canConsume(saleCart))return alert('Inventario insuficiente para este consumo.');
+    const items=cartSnapshot();consumeItems(items,-1);
+    db.tickets.unshift({id:Date.now(),date:today(),customer:$('saleCustomer').value.trim(),items,status:'open',createdBy:currentUser?.label||'Usuario'});
+    saleCart=[];$('saleCustomer').value='';save();
+  }
+  function appendToTicket(){
+    const id=Number($('ticketSelect').value),t=db.tickets.find(x=>x.id===id&&x.status==='open');
+    if(!t)return alert('Selecciona un ticket abierto.');
+    if(!saleCart.length)return alert('Agrega productos al consumo antes de continuar.');
+    if(!canConsume(saleCart))return alert('Inventario insuficiente para este consumo.');
+    const items=cartSnapshot();consumeItems(items,-1);
+    t.items.push(...items);saleCart=[];
+    $('ticketSelect').value='';
+    updateAppendTicketButton();
+    save();
+  }
+  function closeTicket(id){
+    const t=db.tickets.find(x=>x.id===id&&x.status==='open');if(!t)return;
+    const method=prompt('Método de pago: Efectivo, Transferencia, Tarjeta, Crédito / fiado o Pago mixto','Efectivo');if(method===null)return;
+    const customer=t.customer||prompt('Nombre del cliente (opcional):','')||'';
+    const total=ticketTotal(t),saleId=Date.now();
+    db.sales.unshift({id:saleId,date:today(),createdAt:new Date().toISOString(),name:t.items.map(x=>x.name+' x'+x.qty).join(', '),items:t.items.map(x=>({...x})),qty:t.items.reduce((a,x)=>a+x.qty,0),price:0,total,method,customer,ticketId:t.id});
+    changeHistoricalTotal(method,total);
+    if(method.includes('Crédito'))db.accounts.unshift({id:saleId+1,type:'receivable',name:customer||'Cliente sin identificar',desc:'Venta: '+t.items.map(x=>x.name+' x'+x.qty).join(', '),total,paid:0,due:'',created:today(),saleId});
+    else if(method!=='Pago mixto')db.cash.push({id:Date.now()+2,saleId,date:today(),createdAt:new Date().toISOString(),type:'in',desc:'Venta: '+t.items.map(x=>x.name).join(', '),amount:total});
+    t.status='closed';t.closedAt=today();t.paymentMethod=method;save();
+  }
+  function cancelTicket(id){
+    const t=db.tickets.find(x=>x.id===id&&x.status==='open');if(!t)return;
+    if(!confirm('¿Cancelar este ticket y devolver al inventario los productos consumidos?'))return;
+    consumeItems(t.items,1);t.status='cancelled';save();
+  }
+  function renderTicketHistory(){
+    const host=$('ticketHistoryTable');if(!host)return;
+    const term=($('ticketHistorySearch')?.value||'').trim().toLowerCase();
+    const status=$('ticketHistoryStatus')?.value||'all';
+    const rows=db.tickets.filter(t=>t.status!=='open'&&(status==='all'||t.status===status)&&(!term||String(t.id).includes(term)||(t.customer||'').toLowerCase().includes(term)||(t.items||[]).some(x=>(x.name||'').toLowerCase().includes(term))));
+    host.innerHTML=table(['Ticket','Fecha de apertura','Cliente','Consumo','Total','Estado','Pago / cierre','Acciones'],rows.map(t=>`<tr><td>#${t.id}</td><td>${t.date||'—'}</td><td>${t.customer||'Sin nombre'}</td><td>${(t.items||[]).map(x=>x.name+' × '+x.qty).join(', ')}</td><td>${money(ticketTotal(t))}</td><td><span class="pill" style="background:${t.status==='closed'?'#dff3e8':'#ffe0dc'}">${t.status==='closed'?'Cerrado':'Cancelado'}</span></td><td>${t.status==='closed'?(t.paymentMethod||'—')+' · '+(t.closedAt||''):'—'}</td><td style="white-space:nowrap"><button class="outline" onclick="showTicketDetails(${t.id})">Ver</button>${isAdmin()?` <button style="background:#ffe0dc" onclick="deleteTicket(${t.id})">Borrar</button>`:''}</td></tr>`));
+  }
+  
+  function clearTicketHistory(){
+    if(!requireAdmin('vaciar el historial de tickets'))return;
+    if(!confirm('¿Estás seguro de ELIMINAR TODOS los tickets cerrados y cancelados del historial? Esta acción no se puede deshacer.'))return;
+    db.tickets = db.tickets.filter(t => t.status === 'open');
+    save();
+  }
+  function clearSalesAndTickets(){
+    if(!requireAdmin('limpiar todas las ventas y tickets'))return;
+    const ok=confirm('ADVERTENCIA: Se eliminarán TODAS las ventas y TODOS los tickets (abiertos, cerrados y cancelados). El catálogo de productos y los acumulados históricos de efectivo y transferencias se conservarán. El inventario de tickets que sigan abiertos se devolverá. Esta acción no se puede deshacer. ¿Deseas continuar?');
+    if(!ok)return;
+    // Los tickets abiertos ya descontaron inventario al crearse; al borrarlos,
+    // se devuelve ese consumo. Las ventas cerradas no modifican inventario aquí.
+    db.tickets.filter(ticket=>ticket.status==='open').forEach(ticket=>consumeItems(ticket.items||[],1));
+    db.sales=[];
+    db.tickets=[];
+    save();
+    alert('Ventas y tickets eliminados. El catálogo y los acumulados históricos se conservaron; el inventario de tickets abiertos fue devuelto.');
+  }
+
+  function clearHistoricalTotal(type){
+    if(!requireAdmin('borrar acumulados históricos'))return;
+    const isCash=type==='cash';
+    const label=isCash?'EFECTIVO':'TRANSFERENCIAS';
+    const amount=isCash?(db.salesTotals?.cash||0):(db.salesTotals?.transfer||0);
+    if(!confirm('ADVERTENCIA: Vas a borrar el acumulado histórico de '+label+' ('+money(amount)+'). Esta acción no se puede deshacer y no borrará ventas, tickets ni productos. ¿Deseas continuar?'))return;
+    ensureSalesTotals();
+    if(isCash)db.salesTotals.cash=0;
+    else db.salesTotals.transfer=0;
+    save();
+    alert('El acumulado histórico de '+label.toLowerCase()+' fue reiniciado.');
+  }
+
+  function editTicket(id){
+    if(!requireAdmin('editar tickets'))return;
+    const t=db.tickets.find(x=>x.id===id);if(!t)return;
+    const customer=prompt('Modificar cliente del ticket:', t.customer||'');
+    if(customer!==null){ t.customer=customer.trim(); save(); }
+  }
+  function deleteTicket(id){
+    if(!requireAdmin('eliminar tickets'))return;
+    if(!confirm('¿Eliminar este ticket definitivamente del historial?'))return;
+    try {
+        const initialLen = db.tickets.length;
+        db.tickets = db.tickets.filter(x => String(x.id) !== String(id));
+        save();
+        if (db.tickets.length === initialLen) {
+            alert("Error: No se encontró el ticket en el sistema.");
+        }
+    } catch(e) {
+        alert("Error al borrar: " + e.message);
+    }
+  }
+  
+  function showTicketDetails(id){
+    const t=db.tickets.find(x=>x.id===id);if(!t)return;
+    const lines=(t.items||[]).map(x=>`${x.name} × ${x.qty} — ${money(x.price*x.qty)}`).join('\n');
+    alert(`Ticket #${t.id}\nCliente: ${t.customer||'Sin nombre'}\nEstado: ${t.status==='closed'?'Cerrado / cobrado':t.status==='cancelled'?'Cancelado':'Abierto'}\nAbierto: ${t.date||'—'}\nCerrado: ${t.closedAt||'—'}\nMétodo de pago: ${t.paymentMethod||'—'}\nRegistrado por: ${t.createdBy||'—'}\n\nConsumo:\n${lines}\n\nTOTAL: ${money(ticketTotal(t))}`);
+  }
+
+  function addSale(){
+    if(!saleCart.length)return alert('Selecciona al menos un producto.');
+    if(!canConsume(saleCart))return alert('No hay inventario suficiente para los componentes.');
+    const total=saleCart.reduce((s,x)=>s+x.price*x.qty,0),method=$('saleMethod').value,customer=$('saleCustomer').value.trim(),items=cartSnapshot(),saleId=Date.now();
+    consumeItems(items,-1);
+    db.sales.unshift({id:saleId,date:today(),createdAt:new Date().toISOString(),name:items.map(x=>x.name+' x'+x.qty).join(', '),items,qty:items.reduce((s,x)=>s+x.qty,0),price:0,total,method,customer});
+    changeHistoricalTotal(method,total);
+    if(method.includes('Crédito'))db.accounts.unshift({id:saleId+1,type:'receivable',name:customer||'Cliente sin identificar',desc:'Venta: '+items.map(x=>x.name+' x'+x.qty).join(', '),total,paid:0,due:'',created:today(),saleId});
+    else if(method!=='Pago mixto')db.cash.push({id:saleId+2,saleId,date:today(),createdAt:new Date().toISOString(),type:'in',desc:'Venta: '+items.map(x=>x.name).join(', '),amount:total});
+    saleCart=[];$('saleCustomer').value='';renderSaleCart();save();
+  }
+  function editSale(id){
+    if(!requireAdmin('editar ventas'))return;
+    const sale=db.sales.find(x=>x.id===id);if(!sale)return;
+    const total=Number(prompt('Nuevo total de la venta:',String(sale.total)));if(!Number.isFinite(total)||total<=0)return alert('Total inválido.');
+    const method=prompt('Método de pago:',sale.method||'Efectivo');if(method===null)return;
+    const account=db.accounts.find(x=>x.saleId===id);
+    if(account&&total<account.paid)return alert('El total no puede ser menor a los abonos registrados.');
+    changeHistoricalTotal(sale.method,-Number(sale.total||0));
+    sale.total=total;sale.method=method;
+    changeHistoricalTotal(sale.method,total);
+    const cash=db.cash.find(x=>x.saleId===id);if(cash)cash.amount=total;
+    if(account)account.total=total;
+    save();
+  }
+  function deleteSale(id){
+    if(!requireAdmin('eliminar ventas'))return;
+    const sale=db.sales.find(x=>x.id===id);if(!sale)return;
+    const linkedAccount=db.accounts.find(x=>x.saleId===id);
+    if(linkedAccount&&linkedAccount.paid>0)return alert('No se puede eliminar esta venta porque ya tiene abonos registrados.');
+    if(!confirm('¿Eliminar esta venta? Se devolverá el inventario de sus productos/componentes.'))return;
+    consumeItems(sale.items||[],1);
+    changeHistoricalTotal(sale.method,-Number(sale.total||0));
+    db.sales=db.sales.filter(x=>x.id!==id);db.cash=db.cash.filter(x=>x.saleId!==id);db.accounts=db.accounts.filter(x=>x.saleId!==id);
+    save();
+  }
+
+  function toggleRecipeUI(){
+    $('recipeEditor').classList.toggle('hidden',!$('prodComposite').checked);
+    refreshRecipeIngredientOptions();
+  }
+  function refreshRecipeIngredientOptions(){
+    $('recipeIngredient').innerHTML=db.products.filter(p=>!p.recipe?.length).map(p=>`<option value="${p.id}">${p.name}</option>`).join('')||'<option value="">Primero crea productos simples</option>';
+  }
+  function addRecipeIngredient(){
+    const id=Number($('recipeIngredient').value),qty=Number($('recipeQty').value),p=db.products.find(x=>x.id===id);
+    if(!p||qty<=0)return alert('Selecciona un componente y una cantidad válida.');
+    const existing=recipeDraft.find(x=>x.productId===id);if(existing)existing.qty+=qty;else recipeDraft.push({productId:id,qty});
+    $('recipeQty').value='';renderRecipeList();
+  }
+  function renderRecipeList(){
+    $('recipeList').innerHTML=recipeDraft.map(r=>{const p=db.products.find(x=>x.id===r.productId);return `<div class="activity"><span>${p?.name||'Producto eliminado'} · ${r.qty}</span><button class="outline" onclick="removeRecipeIngredient(${r.productId})">Quitar</button></div>`}).join('')||'Agrega los componentes que consume cada unidad del producto.';
+  }
+  function removeRecipeIngredient(id){recipeDraft=recipeDraft.filter(x=>x.productId!==id);renderRecipeList()}
+  async function compressProductImage(file){
+    if(!file)return '';
+    if(!file.type.startsWith('image/'))throw new Error('Selecciona un archivo de imagen válido.');
+    const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+    const img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=data});
+    const max=200,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');
+    canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    return canvas.toDataURL('image/jpeg',0.55);
+  }
+
+  let editProductId = null;
+  function editProduct(id) {
+    if(!requireAdmin("editar productos"))return;
+    const p = db.products.find(x => x.id === id); if(!p) return;
+    $('prodName').value = p.name;
+    $('prodCategory').value = p.category;
+    $('prodPrice').value = p.price;
+    $('prodCost').value = p.cost || '';
+    $('prodStock').value = p.recipe?.length ? '' : p.stock;
+    $('prodForSale').checked = p.forSale !== false;
+    $('prodComposite').checked = !!p.recipe?.length;
+    recipeDraft = p.recipe ? p.recipe.map(x => ({...x})) : [];
+    toggleRecipeUI();
+    renderRecipeList();
+    editProductId = id;
+    $('btnSaveProduct').textContent = 'Actualizar producto';
+    $('btnCancelEdit').classList.remove('hidden');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function cancelEditProduct() {
+    editProductId = null;
+    $('btnSaveProduct').textContent = 'Guardar producto';
+    $('btnCancelEdit').classList.add('hidden');
+    $('prodName').value='';$('prodPrice').value='';$('prodCost').value='';$('prodStock').value='';$('prodImage').value='';
+    $('prodForSale').checked = true;
+    $('prodComposite').checked = false; recipeDraft=[]; toggleRecipeUI(); renderRecipeList();
+  }
+
+  function deleteProduct(id) {
+    if(!requireAdmin("eliminar productos"))return;
+    const p = db.products.find(x => x.id === id); if(!p) return;
+    const inUse = db.products.some(prod => prod.recipe && prod.recipe.some(r => r.productId === id));
+    if (inUse) {
+      alert('No puedes eliminar este producto porque es ingrediente de una receta. Modifica la receta primero.');
+      return;
+    }
+    if(!confirm(`¿Eliminar el producto "${p.name}"?`)) return;
+    db.products = db.products.filter(x => x.id !== id);
+    save();
+  }
+
+  async function addProduct(){
+    if(!requireAdmin("crear o editar productos"))return;
+    const name=$('prodName').value.trim(),price=+$('prodPrice').value,stock=+$('prodStock').value||0,category=$('prodCategory').value,cost=+$('prodCost').value||0,file=$('prodImage').files[0],forSale=$('prodForSale').checked;
+    if(!name||price<=0)return alert('Ingresa nombre y precio válido.');
+    try{
+      let image = '';
+      if(file) image = await compressProductImage(file);
+      
+      const recipe=$('prodComposite').checked?recipeDraft.map(x=>({...x})):[];
+      if($('prodComposite').checked&&!recipe.length)return alert('Agrega al menos un componente para la receta.');
+      
+      if(editProductId) {
+        const p = db.products.find(x => x.id === editProductId);
+        if(p) {
+          p.name = name; p.price = price; p.cost = cost; p.category = category; p.recipe = recipe; p.forSale = forSale;
+          if(file) p.image = image;
+          if(!recipe.length) p.stock = Math.max(0,stock);
+          else p.stock = 999999;
+        }
+        cancelEditProduct();
+      } else {
+        db.products.push({id:Date.now(),name,price,cost,stock:recipe.length?999999:Math.max(0,stock),category,image:file?image:'',recipe,forSale});
+        recipeDraft=[];$('prodComposite').checked=false;$('prodForSale').checked=true;$('recipeEditor').classList.add('hidden');renderRecipeList();
+        $('prodName').value='';$('prodPrice').value='';$('prodCost').value='';$('prodStock').value='';$('prodImage').value='';
+      }
+      save();
+    }catch(e){alert('No se pudo cargar la imagen: '+e.message)}
+  }
+
+  function adjustStock(){
+    if(!requireAdmin("ajustar el inventario"))return;
+    let id=+$('stockProduct').value,delta=+$('stockDelta').value,p=db.products.find(x=>x.id===id);
+    if(!p||!delta)return alert('Selecciona producto e indica cantidad.');
+    if(p.stock+delta<0)return alert('No hay existencias suficientes.');
+    p.stock+=delta;$('stockDelta').value='';save();
+  }
+
+  function getPin(){return localStorage.getItem('miamiCocktailssPin')||'2468'}
+  function requirePin(action){
+    const entered=prompt('Ingresa el PIN para '+action+':');
+    if(entered===null)return false;
+    if(entered!==getPin()){alert('PIN incorrecto. No se realizaron cambios.');return false}
+    return true;
+  }
+
+  function changePin(){
+    if(!requireAdmin("cambiar el PIN"))return;
+    if(!requirePin('cambiar el PIN'))return;
+    const next=prompt('Escribe el nuevo PIN (mínimo 4 dígitos):');
+    if(next===null)return;
+    if(!/^\d{4,8}$/.test(next)){alert('El PIN debe tener entre 4 y 8 dígitos.');return}
+    const confirmPin=prompt('Confirma el nuevo PIN:');
+    if(confirmPin!==next){alert('Los PIN no coinciden.');return}
+    localStorage.setItem('miamiCocktailssPin',next);
+    alert('PIN actualizado correctamente.');
+  }
+
+  function editAccount(id){
+    if(!requireAdmin("editar cuentas"))return;
+    if(!requirePin('editar esta cuenta'))return;
+    const a=db.accounts.find(x=>x.id===id);if(!a)return;
+    const name=prompt('Nombre del cliente o proveedor:',a.name);if(name===null)return;
+    const desc=prompt('Concepto / detalle:',a.desc||'');if(desc===null)return;
+    const totalText=prompt('Valor total de la cuenta:',String(a.total));if(totalText===null)return;
+    const total=Number(totalText);
+    const due=prompt('Fecha de vencimiento (AAAA-MM-DD), deja vacío si no aplica:',a.due||'');if(due===null)return;
+    if(!name.trim()||!Number.isFinite(total)||total<=0||total<a.paid){alert('Datos inválidos. El total debe ser mayor que cero y no puede ser menor que los abonos ya registrados.');return}
+    a.name=name.trim();a.desc=desc.trim();a.total=total;a.due=due.trim();save();
+  }
+
+  function deleteAccount(id){
+    if(!requireAdmin("eliminar cuentas"))return;
+    if(!requirePin('eliminar esta cuenta'))return;
+    const a=db.accounts.find(x=>x.id===id);if(!a)return;
+    if(!confirm('¿Eliminar la cuenta de '+a.name+'? Esta acción también eliminará su historial de abonos asociado.'))return;
+    db.accounts=db.accounts.filter(x=>x.id!==id);
+    db.payments=db.payments.filter(x=>x.account!==a.name);
+    save();
+  }
+
+  function addAccount(){
+    if(!requireAdmin("crear cuentas"))return;
+    if(!requirePin('crear o modificar cuentas'))return;
+    let name=$('accName').value.trim(),desc=$('accDesc').value.trim(),total=+$('accAmount').value;
+    if(!name||total<=0)return alert('Completa el tercero y un valor válido.');
+    db.accounts.unshift({id:Date.now(),type:$('accType').value,name,desc,total,paid:0,due:$('accDue').value,created:today()});
+    $('accName').value='';$('accDesc').value='';$('accAmount').value='';$('accDue').value='';save();
+  }
+
+  function addPayment(){
+    if(!requireAdmin("registrar abonos o pagos"))return;
+    if(!requirePin('registrar un abono o pago de cuenta'))return;
+    let id=+$('payAccount').value,amount=+$('payAmount').value,a=db.accounts.find(x=>x.id===id);
+    if(!a||amount<=0)return alert('Selecciona una cuenta e indica el abono.');
+    let balance=a.total-a.paid;if(amount>balance)return alert('El abono no puede superar el saldo pendiente.');
+    const payId = Date.now();
+    a.paid+=amount;db.payments.unshift({id: payId, date:today(),account:a.name,type:a.type,amount,note:$('payNote').value});
+    db.cash.push({id: payId + 1, paymentId: payId, date:today(),createdAt:new Date().toISOString(),type:a.type==='receivable'?'in':'out',desc:'Abono '+a.name,amount});
+    $('payAmount').value='';$('payNote').value='';save();
+  }
+
+  function addExpense(){
+    if(!requireAdmin("registrar gastos"))return;
+    let desc=$('expenseDesc').value.trim(),amount=+$('expenseAmount').value;
+    if(!desc||amount<=0)return alert('Completa concepto y valor.');
+    const expId = Date.now();
+    db.expenses.unshift({id: expId, date:today(),desc,cat:$('expenseCat').value,amount,method:$('expenseMethod').value});
+    db.cash.push({id: expId + 1, expenseId: expId, date:today(),createdAt:new Date().toISOString(),type:'out',desc:'Gasto: '+desc,amount});
+    $('expenseDesc').value='';$('expenseAmount').value='';save();
+  }
+
+  function addCash(){
+    if(!requireAdmin("registrar movimientos de caja"))return;
+    let desc=$('cashDesc').value.trim(),amount=+$('cashAmount').value;
+    if(!desc||amount<=0)return alert('Completa concepto y valor.');
+    db.cash.unshift({id: Date.now(), date:today(),createdAt:new Date().toISOString(),type:$('cashType').value,desc,amount});
+    $('cashDesc').value='';$('cashAmount').value='';save();
+  }
+
+  function clearCashMovements(){
+    if(!requireAdmin('vaciar los movimientos de caja'))return;
+    const count=Array.isArray(db.cash)?db.cash.length:0;
+    if(!count)return alert('No hay movimientos de caja para borrar.');
+    if(!confirm('ADVERTENCIA: Se eliminarán permanentemente los '+count+' movimientos del apartado Caja. No se borrarán las ventas, gastos, abonos, productos ni los acumulados históricos de efectivo y transferencias. El saldo estimado de caja quedará en cero. Esta acción no se puede deshacer. ¿Deseas continuar?'))return;
+    db.cash=[];
+    save();
+    alert('Movimientos de caja eliminados. Las ventas y los acumulados históricos se conservaron.');
+  }
+
+  function toggleCash(){
+    if(!requireAdmin("abrir o cerrar caja"))return;
+    db.cashOpen=!db.cashOpen;save();
+  }
+  function editExpense(id) {
+    if(!requireAdmin("editar gastos")) return;
+    const exp = db.expenses.find(x => x.id === id); if(!exp) return;
+    const desc = prompt("Modificar concepto:", exp.desc); if(desc === null) return;
+    const amount = Number(prompt("Modificar valor:", exp.amount)); if(!amount || amount <= 0) return alert("Valor inválido.");
+    exp.desc = desc.trim();
+    exp.amount = amount;
+    const cash = db.cash.find(x => x.expenseId === id);
+    if(cash) { cash.desc = 'Gasto: ' + exp.desc; cash.amount = amount; }
+    save();
+  }
+
+  function deleteExpense(id) {
+    if(!requireAdmin("eliminar gastos")) return;
+    if(!confirm("¿Eliminar este gasto?")) return;
+    db.expenses = db.expenses.filter(x => x.id !== id);
+    db.cash = db.cash.filter(x => x.expenseId !== id);
+    save();
+  }
+
+  function editCash(id) {
+    if(!requireAdmin("editar movimientos de caja")) return;
+    const cash = db.cash.find(x => x.id === id); if(!cash) return;
+    if(cash.saleId || cash.expenseId || cash.paymentId) return alert("Este movimiento está vinculado a una venta, gasto o abono. Edítalo desde su respectiva sección.");
+    const desc = prompt("Modificar concepto:", cash.desc); if(desc === null) return;
+    const amount = Number(prompt("Modificar valor:", cash.amount)); if(!amount || amount <= 0) return alert("Valor inválido.");
+    cash.desc = desc.trim();
+    cash.amount = amount;
+    save();
+  }
+
+  function deleteCash(id) {
+    if(!requireAdmin("eliminar movimientos de caja")) return;
+    const cash = db.cash.find(x => x.id === id); if(!cash) return;
+    if(cash.saleId || cash.expenseId || cash.paymentId) return alert("Este movimiento está vinculado a una venta, gasto o abono. Elimínalo desde su respectiva sección.");
+    if(!confirm("¿Eliminar este movimiento de caja?")) return;
+    db.cash = db.cash.filter(x => x.id !== id);
+    save();
+  }
+
+
+  function table(headers,rows){
+    if(!rows.length)return '<p style="color:#888;padding:12px">Todavía no hay registros.</p>';
+    return '<div style="overflow:auto"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+  }
+
+  function saleTime(sale){
+    if(!sale.createdAt)return '—';
+    const date=new Date(sale.createdAt);
+    return Number.isNaN(date.getTime())?'—':date.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  }
+  function localDateInputValue(){
+    const d=new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function dashboardDateKey(value){
+    if(!value)return localDateInputValue();
+    return value;
+  }
+  function storedDateToISO(value){
+    if(!value)return '';
+    // Los registros históricos se guardan como fecha local en formato es-CO (d/m/aaaa).
+    const parts=String(value).split(/[\\/.-]/).map(Number);
+    if(parts.length===3){
+      let year,month,day;
+      if(String(parts[0]).length===4){[year,month,day]=parts;}
+      else {[day,month,year]=parts;}
+      if(year&&month&&day)return String(year).padStart(4,'0')+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+    }
+    return '';
+  }
+
+  function cashTime(item){
+    if(!item.createdAt)return '—';
+    const d=new Date(item.createdAt);
+    return Number.isNaN(d.getTime())?'—':d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  }
+
+  function render(){
+    const startInput=$('dashboardStartDate'),endInput=$('dashboardEndDate'),methodInput=$('dashboardPaymentMethod');
+    const defaultDate=localDateInputValue();
+    if(startInput&&!startInput.value)startInput.value=defaultDate;
+    if(endInput&&!endInput.value)endInput.value=defaultDate;
+    const startDate=dashboardDateKey(startInput?.value),endDate=dashboardDateKey(endInput?.value);
+    const paymentMethod=methodInput?.value||'all';
+    const validRange=startDate<=endDate;
+    const periodSales=validRange?db.sales.filter(x=>{const d=storedDateToISO(x.date);return d&&d>=startDate&&d<=endDate;}):[];
+    const selectedSalesRows=periodSales.filter(x=>paymentMethod==='all'||x.method===paymentMethod);
+    const cashTotal=periodSales.filter(x=>x.method==='Efectivo').reduce((s,x)=>s+x.total,0);
+    const transferTotal=periodSales.filter(x=>x.method==='Transferencia').reduce((s,x)=>s+x.total,0);
+    let todaySales=selectedSalesRows.reduce((s,x)=>s+x.total,0),expenses=db.expenses.reduce((s,x)=>s+x.amount,0),sales=db.sales.reduce((s,x)=>s+x.total,0),rec=db.accounts.filter(x=>x.type==='receivable').reduce((s,x)=>s+x.total-x.paid,0),pay=db.accounts.filter(x=>x.type==='payable').reduce((s,x)=>s+x.total-x.paid,0),todayExp=validRange?db.expenses.filter(x=>{const d=storedDateToISO(x.date);return d&&d>=startDate&&d<=endDate;}).reduce((s,x)=>s+x.amount,0):0;
+    ensureSalesTotals();
+    if($('salesTotalCash'))$('salesTotalCash').textContent=money(db.salesTotals.cash);
+    if($('salesTotalTransfer'))$('salesTotalTransfer').textContent=money(db.salesTotals.transfer);
+    $('dashboardCashTotal').textContent=money(cashTotal);
+    $('dashboardTransferTotal').textContent=money(transferTotal);
+    $('dashboardHistoricalCash').textContent=money(db.salesTotals.cash);
+    $('dashboardHistoricalTransfer').textContent=money(db.salesTotals.transfer);
+    if(!validRange){
+      $('dailySalesTable').innerHTML='<p style="color:#c44;padding:12px">La fecha inicial no puede ser posterior a la fecha final.</p>';
+    }
+    $('mSales').textContent=money(todaySales);$('mProfit').textContent=money(todaySales-todayExp);$('mReceivable').textContent=money(rec);$('mPayable').textContent=money(pay);
+    $('salesBar').style.width=Math.min(100,todaySales/Math.max(1,todaySales+todayExp)*100)+'%';$('expenseBar').style.width=Math.min(100,todayExp/Math.max(1,todaySales+todayExp)*100)+'%';$('salesBarText').textContent=money(todaySales);$('expenseBarText').textContent=money(todayExp);
+    if(validRange)$('dailySalesTable').innerHTML=table(['Fecha','Hora','Producto','Cantidad','Total','Pago'],selectedSalesRows.map(x=>`<tr><td>${x.date||'—'}</td><td>${saleTime(x)}</td><td>${x.name}</td><td>${x.qty}</td><td>${money(x.total)}</td><td>${x.method||'—'}</td></tr>`));
+    $('recent').innerHTML=[...db.sales.slice(0,3).map(x=>({t:'Venta · '+x.name,v:x.total})),...db.expenses.slice(0,2).map(x=>({t:'Gasto · '+x.desc,v:-x.amount}))].slice(0,5).map(x=>`<div class="activity"><span>${x.t}</span><b class="${x.v<0?'red':'green'}">${money(x.v)}</b></div>`).join('')||'<small>Sin movimientos todavía.</small>';
+    $('salesTable').innerHTML=table(['Fecha','Hora','Producto','Cantidad','Total','Pago','Acciones'],db.sales.map(x=>`<tr><td>${x.date}</td><td>${saleTime(x)}</td><td>${x.name}</td><td>${x.qty}</td><td>${money(x.total)}</td><td>${x.method||'—'}</td><td style="white-space:nowrap">${isAdmin()?`<button class="soft" onclick="editSale(${x.id})">Editar</button> <button style="background:#ffe0dc" onclick="deleteSale(${x.id})">Eliminar</button>`:'—'}</td></tr>`));
+    $('ticketsTable').innerHTML=table(['Fecha','Cliente','Consumo','Total','Estado','Acciones'],db.tickets.filter(t=>t.status==='open').map(t=>`<tr><td>${t.date}</td><td>${t.customer||'Sin nombre'}</td><td>${(t.items||[]).map(x=>x.name+' x'+x.qty).join(', ')}</td><td>${money(ticketTotal(t))}</td><td><span class="pill">Abierto</span></td><td><button class="dark" onclick="closeTicket(${t.id})">Cerrar y cobrar</button> <button class="outline" onclick="cancelTicket(${t.id})">Cancelar</button></td></tr>`));
+    refreshTicketSelect();
+    refreshRecipeIngredientOptions();
+    $('productsTable').innerHTML=table(['Imagen','Producto','Categoría','Precio','Costo','Existencias / receta','Acciones'],db.products.map(x=>`<tr><td>${x.image?`<img src="${x.image}" style="width:48px;height:48px;object-fit:cover;border-radius:8px">`:'—'}</td><td>${x.name}${x.forSale===false?' <br><span class="pill red" style="font-size:9px">Oculto en POS</span>':''}</td><td>${x.category||'Otros'}</td><td>${money(x.price)}</td><td>${money(x.cost||0)}</td><td>${x.recipe?.length?'Compuesto: '+x.recipe.map(r=>(db.products.find(p=>p.id===r.productId)?.name||'Componente')+' × '+r.qty).join(', '):x.stock}</td><td><button class="soft" onclick="editProduct(${x.id})">Editar</button> <button style="background:#ffe0dc" onclick="deleteProduct(${x.id})">Borrar</button></td></tr>`));
+    $('stockProduct').innerHTML=db.products.map(x=>`<option value="${x.id}">${x.name}</option>`).join('');$('stockTable').innerHTML=table(['Producto','Existencias','Precio'],db.products.map(x=>`<tr><td>${x.name}</td><td>${x.stock}</td><td>${money(x.price)}</td></tr>`));
+    let cash=db.cash.reduce((s,x)=>s+(x.type==='in'?x.amount:-x.amount),0);$('cashBalance').textContent=money(cash);$('cashStatus').textContent=db.cashOpen?'Abierta':'Cerrada';$('cashTable').innerHTML=table(['Fecha','Hora','Concepto','Tipo','Valor','Acciones'],db.cash.map(x=>`<tr><td>${x.date}</td><td>${cashTime(x)}</td><td>${x.desc}</td><td>${x.type==='in'?'Entrada':'Salida'}</td><td class="${x.type==='in'?'green':'red'}">${money(x.amount)}</td><td style="white-space:nowrap">${isAdmin()?`<button class="soft" onclick="editCash(${x.id})">Editar</button> <button style="background:#ffe0dc" onclick="deleteCash(${x.id})">Borrar</button>`:'—'}</td></tr>`));
+    $('accReceivable').textContent=money(rec);$('accPayable').textContent=money(pay);$('accPaidIn').textContent=money(db.payments.filter(x=>x.type==='receivable').reduce((s,x)=>s+x.amount,0));$('accPaidOut').textContent=money(db.payments.filter(x=>x.type==='payable').reduce((s,x)=>s+x.amount,0));
+    $('accountsTable').innerHTML=table(['Tipo','Tercero','Concepto','Total','Abonado','Saldo','Vence','Estado','Acciones'],db.accounts.map(a=>{let bal=a.total-a.paid,over=a.due&&new Date(a.due+'T23:59:59')<new Date()&&bal>0;return `<tr><td>${a.type==='receivable'?'Por cobrar':'Por pagar'}</td><td>${a.name}</td><td>${a.desc||'—'}</td><td>${money(a.total)}</td><td>${money(a.paid)}</td><td><b>${money(bal)}</b></td><td>${a.due||'—'}</td><td><span class="pill" style="background:${bal===0?'#dff3e8':over?'#ffe0dc':'#fff3b0'}">${bal===0?'Pagada':over?'Vencida':a.paid?'Abonada':'Pendiente'}</span></td><td><button class="soft" onclick="editAccount(${a.id})">Editar</button> <button style="background:#ffe0dc" onclick="deleteAccount(${a.id})">Borrar</button></td></tr>`}));
+    $('payAccount').innerHTML=db.accounts.filter(a=>a.total>a.paid).map(a=>`<option value="${a.id}">${a.name} · ${money(a.total-a.paid)}</option>`).join('');$('paymentsTable').innerHTML=table(['Fecha','Tercero','Tipo','Abono','Nota'],db.payments.map(x=>`<tr><td>${x.date}</td><td>${x.account}</td><td>${x.type==='receivable'?'Recibido':'Realizado'}</td><td>${money(x.amount)}</td><td>${x.note||'—'}</td></tr>`));
+    $('expensesTable').innerHTML=table(['Fecha','Concepto','Categoría','Método','Valor','Acciones'],db.expenses.map(x=>`<tr><td>${x.date}</td><td>${x.desc}</td><td>${x.cat}</td><td>${x.method}</td><td>${money(x.amount)}</td><td style="white-space:nowrap">${isAdmin()?`<button class="soft" onclick="editExpense(${x.id})">Editar</button> <button style="background:#ffe0dc" onclick="deleteExpense(${x.id})">Borrar</button>`:'—'}</td></tr>`));
+    $('rSales').textContent=money(sales);$('rExpenses').textContent=money(expenses);$('rCredit').textContent=money(db.sales.filter(x=>x.method.includes('Crédito')).reduce((s,x)=>s+x.total,0));$('rNet').textContent=money(sales-expenses);
+    const categories=[...new Set(db.products.map(p=>p.category||'Otros'))],categorySelect=$('saleCategory'),selectedCategory=categorySelect.value;
+    categorySelect.innerHTML='<option value="">Todas las categorías</option>'+categories.map(c=>`<option value="${c}">${c}</option>`).join('');
+    if(categories.includes(selectedCategory))categorySelect.value=selectedCategory;
+    renderSaleCatalog();renderSaleCart();
+  }
+
+  function exportCSV(){
+    if(!requireAdmin("exportar reportes"))return;
+    let rows=[['Fecha','Tipo','Detalle','Valor'],...db.sales.map(x=>[x.date,'Venta',x.name,x.total]),...db.expenses.map(x=>[x.date,'Gasto',x.desc,-x.amount]),...db.payments.map(x=>[x.date,'Abono',x.account,x.amount])];
+    let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n'),a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+    a.download='pos-money-movimientos.csv';a.click();
+  }
+
+  function resetDemo(){
+    if(!requireAdmin("reiniciar los datos"))return;
+    if(confirm('ADVERTENCIA: Este reinicio TOTAL borrará ventas, tickets, productos, inventario, cuentas, gastos, caja y acumulados históricos. No se puede deshacer. ¿Deseas continuar?')){
+      db={sales:[],products:[],accounts:[],payments:[],expenses:[],cash:[],tickets:[],cashOpen:false,salesTotals:{cash:0,transfer:0}};
+      save();
+    }
+  }
+
+  $('today').textContent=new Date().toLocaleDateString('es-CO',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  
+  initFirestoreSync();
+  applyAccess();
+</script><script>
+
+// Lógica para el Modo Oscuro
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle('dark-mode');
+  localStorage.setItem('miamiDarkMode', isDark);
+  const btn = document.getElementById('btnDarkMode');
+  if(btn) btn.textContent = isDark ? '☀️ Claro' : '🌙 Oscuro';
+}
+
+// Aplicar el modo oscuro guardado al cargar la página
+if (localStorage.getItem('miamiDarkMode') === 'true') {
+  document.body.classList.add('dark-mode');
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('btnDarkMode');
+    if(btn) btn.textContent = '☀️ Claro';
+  });
+}
+
+</script>
+</body></html>
